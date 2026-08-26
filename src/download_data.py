@@ -9,9 +9,11 @@ def download_dataset(dataset_handle: str = "aksha05/flower-image-dataset", targe
     Downloads a dataset from Kaggle using kagglehub and saves it into the local target directory.
     """
     # 1. Load API token from .env file
-    load_dotenv()
-    api_token = os.getenv("KAGGLE_API_TOKEN")
+    project_root = Path(__file__).resolve().parent.parent
+    env_path = project_root / ".env"
+    load_dotenv(dotenv_path=env_path)
     
+    api_token = os.getenv("KAGGLE_API_TOKEN")
     if api_token:
         os.environ["KAGGLE_API_TOKEN"] = api_token
         print("[INFO] Kaggle API token loaded successfully.")
@@ -24,7 +26,6 @@ def download_dataset(dataset_handle: str = "aksha05/flower-image-dataset", targe
     print(f"[INFO] Dataset downloaded to cache: {cached_path}")
 
     # 3. Copy files to local target directory
-    project_root = Path(__file__).resolve().parent
     destination = project_root / target_dir
     destination.mkdir(parents=True, exist_ok=True)
 
@@ -48,7 +49,7 @@ def download_dataset(dataset_handle: str = "aksha05/flower-image-dataset", targe
     print(f"Target Directory : {destination}")
     print(f"Total Images     : {len(images)}")
     
-    # Category summary based on filename prefix (e.g., 'tulip_00001.jpg' -> 'tulip')
+    # Category summary based on filename prefix
     categories = {}
     for img in images:
         if "_" in img.stem:
