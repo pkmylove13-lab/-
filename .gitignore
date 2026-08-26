@@ -1,0 +1,36 @@
+﻿# Environment variables / Secrets
+.env
+.env.local
+.env.*.local
+kaggle.json
+
+# Dataset and image directories
+data/
+datasets/
+downloads/
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.bmp
+*.webp
+*.svg
+
+# Python & Caches
+__pycache__/
+*.py[cod]
+*$py.class
+.cache/
+.pytest_cache/
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
