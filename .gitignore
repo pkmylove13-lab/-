@@ -4,17 +4,10 @@
 .env.*.local
 kaggle.json
 
-# Dataset and image directories
+# Dataset and image directories (Never commit dataset images)
 data/
 datasets/
 downloads/
-*.jpg
-*.jpeg
-*.png
-*.gif
-*.bmp
-*.webp
-*.svg
 
 # Python & Caches
 __pycache__/
